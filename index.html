@@ -1,208 +1,53 @@
-<!DOCTYPE html><html lang="en">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NOORX AI</title><style>
-* {
-  box-sizing: border-box;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="NOORIX — your personal AI assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>NOORIX Assistant</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">N</div><div><h1>NOORIX</h1><p>PERSONAL AI ASSISTANT</p></div></div>
+      <span id="connection" class="status">● Checking</span>
+    </header>
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #090d18;
-  color: white;
-}
+    <section class="hero">
+      <div class="orb"><span>N</span></div>
+      <h2>Your assistant is ready.</h2>
+      <p>உங்கள் AI உதவியாளர் தயார்.</p>
+      <div class="chips"><span>HYBRID AI</span><span>TAMIL + ENGLISH</span></div>
+    </section>
 
-header {
-  padding: 20px;
-  border-bottom: 1px solid #263149;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    <section class="chat" aria-label="Conversation">
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="bubble bot"><small>NOORIX</small><p>Hello! Vanakkam! I'm NOORIX. Type or use the mic to give me a command.</p></article>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="messageInput" autocomplete="off" placeholder="Message NOORIX..." aria-label="Message NOORIX">
+        <button id="micBtn" class="mic" type="button" title="Speak" aria-label="Speak">🎙</button>
+        <button class="send" type="submit" aria-label="Send">➤</button>
+      </form>
+      <p id="hint" class="hint">Voice input depends on browser support and may require internet.</p>
+    </section>
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #8b9cff;
-}
-
-main {
-  max-width: 750px;
-  margin: 55px auto;
-  padding: 20px;
-  text-align: center;
-}
-
-h1 {
-  font-size: 38px;
-}
-
-.subtitle {
-  color: #aab4ca;
-  line-height: 1.6;
-}
-
-.panel {
-  margin-top: 35px;
-  padding: 25px;
-  background: #121a2b;
-  border: 1px solid #293650;
-  border-radius: 18px;
-}
-
-textarea {
-  width: 100%;
-  min-height: 110px;
-  padding: 15px;
-  border-radius: 12px;
-  border: 1px solid #394967;
-  background: #090f1e;
-  color: white;
-  font-size: 16px;
-  resize: vertical;
-}
-
-button {
-  margin-top: 15px;
-  padding: 14px 28px;
-  border: 0;
-  border-radius: 10px;
-  background: #667cff;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-#reply {
-  color: #b8c5e5;
-  margin-top: 20px;
-  line-height: 1.7;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  color: #78849c;
-  margin-top: 55px;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  h1 {
-    font-size: 29px;
-  }
-
-  main {
-    margin: 25px auto;
-  }
-}
-</style></head><body><header>
-  <div class="logo">✦ NOORX</div>
-  <div>AI PLATFORM</div>
-</header><main>  <h1>Welcome to NOORX AI</h1>  <p class="subtitle">
-    One platform. Many possibilities.<br>
-    Your AI journey starts here.
-  </p>  <section class="panel"><h2>AI Assistant</h2>
-
-<p class="subtitle">
-  Your personal AI workspace
-</p>
-
-<textarea
-  id="question"
-  placeholder="Ask anything..."
-></textarea>
-
-<button type="button" id="sendButton">
-  Send Message
-</button>
-
-<p id="reply">
-  NOORX AI is ready. Ask me anything!
-</p>
-
-  </section>  <footer>
-    NOORX AI · Version 1.0 · Built for everyone
-  </footer></main><script>
-
-const NOORX_API_URL =
-"https://noorx-ai-api.mohammadabdulla10042010.workers.dev";
-
-const question = document.getElementById("question");
-const reply = document.getElementById("reply");
-const button = document.getElementById("sendButton");
-
-async function sendMessage() {
-
-  const message = question.value.trim();
-
-  if (!message) {
-    reply.textContent = "Please type a message first.";
-    return;
-  }
-
-  button.disabled = true;
-  reply.textContent = "NOORX AI is thinking...";
-
-  try {
-
-    const response = await fetch(NOORX_API_URL, {
-
-      method: "POST",
-
-      headers: {
-        "Content-Type": "application/json"
-      },
-
-      body: JSON.stringify({
-        message: message
-      })
-
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        data.error || "AI service error: " + response.status
-      );
-    }
-
-    reply.textContent =
-      data.reply || "No reply received from AI.";
-
-  } catch (error) {
-
-    console.error("NOORX ERROR:", error);
-
-    reply.textContent =
-      "Connection Error: " + error.message;
-
-  } finally {
-
-    button.disabled = false;
-
-  }
-
-}
-
-button.addEventListener("click", sendMessage);
-
-question.addEventListener("keydown", function(event) {
-
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    sendMessage();
-  }
-
-});
-
-</script></body>
+    <section class="settings">
+      <details>
+        <summary>Assistant settings</summary>
+        <label for="language">Language</label>
+        <select id="language"><option value="both">Tamil + English</option><option value="en">English</option><option value="ta">Tamil</option></select>
+        <label for="apiEndpoint">Your AI server endpoint (optional)</label>
+        <input id="apiEndpoint" placeholder="https://your-server.example/chat" inputmode="url">
+        <button id="saveSettings" type="button" class="save">Save settings</button>
+        <p class="hint">Do not put an AI secret/API key in this app. Connect a secure backend endpoint instead.</p>
+      </details>
+    </section>
+    <footer>NOORIX • Built with privacy and permission in mind</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
 </html>
