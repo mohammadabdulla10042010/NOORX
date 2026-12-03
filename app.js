@@ -104,4 +104,4 @@ endpointInput.value = localStorage.getItem("noorix_endpoint") || "";
 languageSelect.value = localStorage.getItem("noorix_language") || "both";
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
+  }
