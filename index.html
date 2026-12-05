@@ -3,51 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="NOORIX — your personal AI assistant">
+  <meta name="theme-color" content="#030b1b">
+  <meta name="description" content="NOORIX — your intelligent AI assistant">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
-  <title>NOORIX Assistant</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <title>NOORIX — AI Assistant</title>
 </head>
 <body>
-  <main class="app">
+  <main class="app" id="app">
     <header class="top">
-      <div class="brand"><div class="logo">N</div><div><h1>NOORIX</h1><p>PERSONAL AI ASSISTANT</p></div></div>
-      <span id="connection" class="status">● Checking</span>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <button class="brand" id="brandHome" aria-label="NOORIX home"><span class="brand-mark">N</span><span><strong>NOORIX</strong><small>INTELLIGENT AI</small></span></button>
+      <div class="top-actions"><span id="connection" class="status">● Checking</span><button class="icon-btn" id="settingsBtn" aria-label="Advanced settings">⚙</button></div>
     </header>
 
-    <section class="hero">
-      <div class="orb"><span>N</span></div>
-      <h2>Your assistant is ready.</h2>
-      <p>உங்கள் AI உதவியாளர் தயார்.</p>
-      <div class="chips"><span>HYBRID AI</span><span>TAMIL + ENGLISH</span></div>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="drawer" id="drawer" aria-label="Main menu">
+      <div class="drawer-brand"><div class="ghost mini-ghost"><i></i><i></i><b></b></div><div><strong>NOORIX</strong><small>Your Intelligent AI Assistant</small></div></div>
+      <button data-go="chat">✦　New Chat</button><button data-go="live">◉　Live Voice</button><button id="drawerSettings">⚙　Advanced Settings</button><button id="historyBtn">◷　Chat History</button>
+      <div class="drawer-foot">Powered by NOORIX AI</div>
+    </aside>
+
+    <section class="welcome page-section" id="welcome" aria-label="Welcome">
+      <div class="stars"></div><div class="welcome-copy"><p class="eyebrow">YOUR PERSONAL AI COMPANION</p><h1>Meet <span>NOORIX</span></h1><p class="welcome-sub">Your Intelligent AI Assistant</p></div>
+      <div class="ghost-stage"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="ghost hero-ghost"><i></i><i></i><b></b></div></div>
+      <div class="welcome-bottom"><span>THINK · CHAT · CREATE · EXPLORE</span><a href="#chat" class="continue-link">Scroll to continue <span>↓</span></a></div>
     </section>
 
-    <section class="chat" aria-label="Conversation">
-      <div id="messages" class="messages" aria-live="polite">
-        <article class="bubble bot"><small>NOORIX</small><p>Hello! Vanakkam! I'm NOORIX. Type or use the mic to give me a command.</p></article>
+    <section class="chat page-section" id="chat" aria-label="AI Chat">
+      <div class="section-heading"><div><p class="eyebrow">YOUR AI SPACE</p><h2>How can I help?</h2></div><button class="text-btn" id="newChatBtn">＋ New chat</button></div>
+      <div id="messages" class="messages" aria-live="polite"><article class="bubble bot"><small>NOORIX</small><p>Hello! Vanakkam! I'm NOORIX. Type or use the mic to give me a command.</p></article></div>
+      <div class="quick-actions"><button id="liveShortcut">◉ Live voice</button><button id="clearChatBtn">⌫ Clear chat</button></div>
+      <form id="chatForm" class="composer"><button id="micBtn" class="round-tool" type="button" title="Speak" aria-label="Speak">🎙</button><input id="messageInput" autocomplete="off" placeholder="Message NOORIX..." aria-label="Message NOORIX"><button class="send" type="submit" aria-label="Send">➤</button></form>
+      <p id="hint" class="hint">NOORIX may make mistakes. Check important information.</p>
+    </section>
+
+    <section class="live-page" id="livePage" aria-label="Live Voice" hidden>
+      <div class="live-top"><button class="icon-btn" id="backFromLive" aria-label="Back to chat">←</button><div><strong>NOORIX LIVE</strong><small>VOICE ASSISTANT</small></div><span class="live-dot"></span></div>
+      <div class="live-center"><div class="live-orbit"></div><div class="ghost live-ghost"><i></i><i></i><b></b></div><div class="listening-pill"><span></span><b id="liveStatus">Ready to listen</b></div><div class="voice-wave" id="voiceWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p id="liveCaption">Talk to NOORIX naturally</p></div>
+      <div class="live-controls"><button id="muteBtn" class="control-btn"><span>Ⅱ</span><small>Mute</small></button><button id="endCallBtn" class="control-btn end-control"><span>×</span><small>End</small></button></div>
+      <p class="live-note">Voice recognition requires microphone permission and browser support.</p>
+    </section>
+
+    <section class="settings-panel" id="settingsPanel" hidden>
+      <div class="settings-header"><button class="icon-btn" id="closeSettings" aria-label="Close settings">←</button><div><p class="eyebrow">PERSONALIZE YOUR EXPERIENCE</p><h2>Advanced Settings</h2></div></div>
+      <div class="settings-card"><div class="settings-brand"><div class="ghost mini-ghost"><i></i><i></i><b></b></div><div><strong>NOORIX</strong><small>One platform. Many possibilities.</small></div><span>v1.1</span></div>
+        <label for="language">Language</label><select id="language"><option value="both">Tamil + English</option><option value="en">English</option><option value="ta">Tamil</option></select>
+        <label for="apiEndpoint">Server Endpoint</label><input id="apiEndpoint" placeholder="https://your-worker.workers.dev" inputmode="url">
+        <div class="settings-info">Keep your private API keys on the secure server. Never paste secret keys here.</div><button id="saveSettings" class="save">✓　Save Settings</button>
       </div>
-      <form id="chatForm" class="composer">
-        <input id="messageInput" autocomplete="off" placeholder="Message NOORIX..." aria-label="Message NOORIX">
-        <button id="micBtn" class="mic" type="button" title="Speak" aria-label="Speak">🎙</button>
-        <button class="send" type="submit" aria-label="Send">➤</button>
-      </form>
-      <p id="hint" class="hint">Voice input depends on browser support and may require internet.</p>
     </section>
-
-    <section class="settings">
-      <details>
-        <summary>Assistant settings</summary>
-        <label for="language">Language</label>
-        <select id="language"><option value="both">Tamil + English</option><option value="en">English</option><option value="ta">Tamil</option></select>
-        <label for="apiEndpoint">Your AI server endpoint (optional)</label>
-        <input id="apiEndpoint" placeholder="https://your-server.example/chat" inputmode="url">
-        <button id="saveSettings" type="button" class="save">Save settings</button>
-        <p class="hint">Do not put an AI secret/API key in this app. Connect a secure backend endpoint instead.</p>
-      </details>
-    </section>
-    <footer>NOORIX • Built with privacy and permission in mind</footer>
+    <footer>NOORIX <span>•</span> Built with privacy and permission in mind</footer>
   </main>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
