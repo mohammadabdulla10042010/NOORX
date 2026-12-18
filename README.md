@@ -1,7 +1,7 @@
-# NOORX
+# NOORIX
 An all-in-one AI platform with chat, voice, image, video and coding tools.
-## 🚀 About NOORX
-NOORX is an all-in-one AI platform designed to bring powerful AI tools into one place.
+## 🚀 About NOORIX
+NOORIX is an all-in-one AI platform designed to bring powerful AI tools into one place.
 
 ## ✨ Planned Features
 - AI Chat
