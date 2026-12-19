@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="NOORIX — your personal AI assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>NOORIX Assistant</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><div class="logo">N</div><div><h1>NOORIX</h1><p>PERSONAL AI ASSISTANT</p></div></div>
+      <span id="connection" class="status">● Checking</span>
+    </header>
+
+    <section class="hero">
+      <div class="orb"><span>N</span></div>
+      <h2>Your assistant is ready.</h2>
+      <p>உங்கள் AI உதவியாளர் தயார்.</p>
+      <div class="chips"><span>HYBRID AI</span><span>TAMIL + ENGLISH</span></div>
+    </section>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="messages" class="messages" aria-live="polite">
+        <article class="bubble bot"><small>NOORIX</small><p>Hello! Vanakkam! I'm NOORIX. Type or use the mic to give me a command.</p></article>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="messageInput" autocomplete="off" placeholder="Message NOORIX..." aria-label="Message NOORIX">
+        <button id="micBtn" class="mic" type="button" title="Speak" aria-label="Speak">🎙</button>
+        <button class="send" type="submit" aria-label="Send">➤</button>
+      </form>
+      <p id="hint" class="hint">Voice input depends on browser support and may require internet.</p>
+    </section>
+
+    <section class="settings">
+      <details>
+        <summary>Assistant settings</summary>
+        <label for="language">Language</label>
+        <select id="language"><option value="both">Tamil + English</option><option value="en">English</option><option value="ta">Tamil</option></select>
+        <label for="apiEndpoint">Your AI server endpoint (optional)</label>
+        <input id="apiEndpoint" placeholder="https://your-server.example/chat" inputmode="url">
+        <button id="saveSettings" type="button" class="save">Save settings</button>
+        <p class="hint">Do not put an AI secret/API key in this app. Connect a secure backend endpoint instead.</p>
+      </details>
+    </section>
+    <footer>NOORIX • Built with privacy and permission in mind</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

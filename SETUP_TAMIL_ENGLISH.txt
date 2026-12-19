@@ -1,0 +1,49 @@
+NOORIX PHASE 2 — AI BRAIN CONNECTION
+
+This package contains:
+1. app.js — updated frontend, connects to the existing Worker URL and sends recent chat turns.
+2. cloudflare-worker.js — complete Cloudflare Worker backend code.
+3. SETUP_TAMIL_ENGLISH.txt — phone-friendly setup instructions.
+
+IMPORTANT
+- The Worker uses Cloudflare Workers AI binding named exactly: AI
+- The selected model is @cf/google/gemma-4-26b-a4b-it.
+- Workers AI usage may incur charges. Do not enable paid billing or add payment details without a parent/guardian's approval.
+- Never put an API key or password in app.js or the public GitHub repository.
+- The backend has no ability to control Android apps/settings. Phone automation is a later, separate native Android phase.
+- This is an online AI brain plus the existing simple offline fallback. It is not a fully offline large language model.
+
+SETUP
+A. Cloudflare Worker:
+1. Sign in to Cloudflare and open Workers & Pages.
+2. Open the existing Worker named noorx-ai-api.
+3. Open Edit Code.
+4. Replace the complete Worker code with cloudflare-worker.js.
+5. Save and Deploy.
+
+B. Add the AI binding:
+1. Open the Worker Settings > Bindings.
+2. Add a Workers AI binding.
+3. Set Variable name to AI (uppercase A and I, exactly).
+4. Save, then redeploy the Worker if Cloudflare asks.
+
+C. Test:
+Open this URL in Chrome:
+https://noorx-ai-api.mohammadabdulla10042010.workers.dev
+
+Expected: JSON with "ok": true and "status": "Worker online".
+
+D. Update GitHub frontend:
+1. Open the NOORX GitHub repository.
+2. Open app.js and choose Edit (pencil).
+3. Replace all contents with the app.js file in this package.
+4. Commit changes.
+5. Wait for GitHub Pages to update, then reload NOORIX.
+
+TEST THE AI:
+Ask: "வணக்கம் NOORIX, நீ என்ன செய்ய முடியும்?"
+Then ask: "Explain photosynthesis in simple English."
+
+If you see "Workers AI binding is missing", the binding name is not AI or the Worker has not been redeployed.
+If you see a billing/credits error, stop and check the Cloudflare account's billing/usage page with a parent/guardian. Do not add payment details just to test.
+If the browser says CORS, confirm the allowed origin in cloudflare-worker.js matches your exact GitHub Pages address.
